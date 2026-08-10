@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>POS - Login</title>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================
+       LOGIN
+       ========================= */
+    #loginPage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.10), transparent 35%),
+        var(--bg);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border: 1px solid rgba(229,231,235,.9);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      margin: 0 0 7px;
+      font-size: 27px;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .field input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0 14px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+    }
+
+    #password {
+      padding-right: 55px;
+    }
+
+    .show-password {
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      transform: translateY(-50%);
+      height: 38px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 50px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      transition: .15s ease;
+    }
+
+    .login-button:hover {
+      background: var(--primary-dark);
+    }
+
+    .login-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0 17px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .remember input {
+      width: 16px;
+      height: 16px;
+    }
+
+    .message {
+      margin-top: 15px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .message.error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .message.success {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .loading {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,.45);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .login-footer {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================
+       APP
+       ========================= */
+    #appPage {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 18px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .topbar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .user-info {
+      line-height: 1.2;
+    }
+
+    .user-info strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .user-info span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .logout-button {
+      height: 40px;
+      padding: 0 13px;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      background: #fff;
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 64px);
+    }
+
+    .sidebar {
+      width: 245px;
+      flex: 0 0 245px;
+      background: #111827;
+      color: #fff;
+      padding: 18px 12px;
+    }
+
+    .sidebar-label {
+      padding: 8px 12px;
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .nav-button {
+      width: 100%;
+      display: block;
+      padding: 12px;
+      margin-bottom: 5px;
+      text-align: left;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #d1d5db;
+      font-weight: 700;
+    }
+
+    .nav-button:hover,
+    .nav-button.active {
+      background: #1f2937;
+      color: #fff;
+    }
+
+    .content {
+      flex: 1;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .page-title {
+      margin-bottom: 20px;
+    }
+
+    .page-title h2 {
+      margin: 0 0 5px;
+      font-size: 25px;
+    }
+
+    .page-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat .value {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .panel {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 18px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .info-item {
+      padding: 13px;
+      border-radius: 10px;
+      background: #f9fafb;
+    }
+
+    .info-item small {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .info-item strong {
+      word-break: break-word;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sidebar {
+        width: 210px;
+        flex-basis: 210px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 0 12px;
+      }
+
+      .topbar-title {
+        font-size: 15px;
+      }
+
+      .user-info {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+        width: 100%;
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .login-card {
+        padding: 24px 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       HALAMAN LOGIN
+       ========================================================== -->
+  <section id="loginPage">
+
+    <div class="login-card">
+
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <h1>POS</h1>
+        <p>Silakan masuk menggunakan username dan password</p>
+      </div>
+
+      <form id="loginForm" autocomplete="on">
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Masukkan username"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="input-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Masukkan password"
+              maxlength="200"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="showPassword"
+            >
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" id="rememberLogin">
+          Ingat perangkat ini
+        </label>
+
+        <button
+          type="submit"
+          class="login-button"
+          id="loginButton"
+        >
+          Masuk
+        </button>
+
+        <div id="loginMessage" class="message hidden"></div>
+
+      </form>
+
+      <div class="login-footer">
+        Login menggunakan username • Tanpa email
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================================
+       APLIKASI / DASHBOARD
+       Tetap berada di index.html sehingga tidak membutuhkan
+       dashboard.html untuk pengujian awal.
+       ========================================================== -->
+  <section id="appPage" class="hidden">
+
+    <header class="topbar">
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button
+          type="button"
+          class="mobile-menu"
+          id="mobileMenu"
+          aria-label="Menu"
+        >
+          ☰
+        </button>
+
+        <div class="topbar-title">
+          POS
+        </div>
+      </div>
+
+      <div class="topbar-user">
+
+        <div class="user-chip">
+
+          <div class="avatar" id="avatar">
+            U
+          </div>
+
+          <div class="user-info">
+            <strong id="topUserName">User</strong>
+            <span id="topUserRole">-</span>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="logout-button"
+          id="logoutButton"
+        >
+          Keluar
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <div class="layout">
+
+      <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-label">
+          Menu
+        </div>
+
+        <button
+          type="button"
+          class="nav-button active"
+          data-page="dashboard"
+        >
+          Dashboard
+        </button>
+
+        <button
+          type="button"
+          class="nav-button"
+          data-page="transaksi"
+        >
+          Transaksi
+        </button>
+
+        <button
+          type="button"
+          class="nav-button"
+          data-page="produk"
+        >
+          Produk
+        </button>
+
+        <button
+          type="button"
+          class="nav-button"
+          data-page="laporan"
+        >
+          Laporan
+        </button>
+
+        <button
+          type="button"
+          class="nav-button"
+          data-page="pengaturan"
+        >
+          Pengaturan
+        </button>
+
+      </aside>
+
+
+      <main class="content">
+
+        <div class="page-title">
+          <h2 id="pageHeading">Dashboard</h2>
+          <p id="pageSubheading">
+            Selamat datang di sistem POS.
+          </p>
+        </div>
+
+
+        <div class="stats">
+
+          <div class="stat">
+            <div class="label">User Login</div>
+            <div class="value" id="statUsername">-</div>
+          </div>
+
+          <div class="stat">
+            <div class="label">Role</div>
+            <div class="value" id="statRole">-</div>
+          </div>
+
+          <div class="stat">
+            <div class="label">Cabang</div>
+            <div class="value" id="statBranch">-</div>
+          </div>
+
+          <div class="stat">
+            <div class="label">Status</div>
+            <div class="value">Aktif</div>
+          </div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <h3 id="panelTitle">
+            Informasi Login
+          </h3>
+
+          <p id="panelDescription">
+            Data akun yang sedang digunakan.
+          </p>
+
+          <div class="info-grid">
+
+            <div class="info-item">
+              <small>Username</small>
+              <strong id="infoUsername">-</strong>
+            </div>
+
+            <div class="info-item">
+              <small>Nama</small>
+              <strong id="infoFullName">-</strong>
+            </div>
+
+            <div class="info-item">
+              <small>Role</small>
+              <strong id="infoRole">-</strong>
+            </div>
+
+            <div class="info-item">
+              <small>Cabang</small>
+              <strong id="infoBranch">-</strong>
+            </div>
+
+            <div class="info-item">
+              <small>User ID</small>
+              <strong id="infoUserId">-</strong>
+            </div>
+
+            <div class="info-item">
+              <small>Status</small>
+              <strong id="infoStatus">Aktif</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="panel" id="pagePanel">
+
+          <h3>Siap digunakan</h3>
+
+          <p>
+            Login username dan password sudah terhubung ke Supabase.
+            Menu transaksi, produk, laporan, dan pengaturan dapat
+            dihubungkan ke tabel POS pada tahap berikutnya.
+          </p>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </section>
+
+
+  <script>
+    /* ==========================================================
+       KONFIGURASI SUPABASE
+       ========================================================== */
+
+    const SUPABASE_URL =
+      "https://zweakfyveakmlbebzfxd.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Ezf521yM5cp3v6SUNnh4zA_Sh36_aYt";
+
+    /*
+      Fungsi database yang sudah dites:
+        public.pos_verify_login(username, password)
+    */
+
+
+    /* ==========================================================
+       ELEMENT
+       ========================================================== */
+
+    const loginPage = document.getElementById("loginPage");
+    const appPage = document.getElementById("appPage");
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const loginMessage = document.getElementById("loginMessage");
+
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+
+    const showPasswordButton =
+      document.getElementById("showPassword");
+
+    const rememberLogin =
+      document.getElementById("rememberLogin");
+
+    const logoutButton =
+      document.getElementById("logoutButton");
+
+    const mobileMenu =
+      document.getElementById("mobileMenu");
+
+    const sidebar =
+      document.getElementById("sidebar");
+
+
+    /* ==========================================================
+       UTILITAS
+       ========================================================== */
+
+    function showLoginMessage(message, type = "error") {
+      loginMessage.textContent = message;
+      loginMessage.className = "message " + type;
+    }
+
+    function hideLoginMessage() {
+      loginMessage.textContent = "";
+      loginMessage.className = "message hidden";
+    }
+
+    function setLoading(isLoading) {
+
+      loginButton.disabled = isLoading;
+
+      if (isLoading) {
+        loginButton.innerHTML =
+          '<span class="loading">' +
+          '<span class="spinner"></span>' +
+          'Memeriksa...' +
+          '</span>';
+      } else {
+        loginButton.textContent = "Masuk";
+      }
+    }
+
+    function safeText(value) {
+      if (
+        value === null ||
+        value === undefined ||
+        value === ""
+      ) {
+        return "-";
+      }
+
+      return String(value);
+    }
+
+
+    /* ==========================================================
+       PARSE HASIL RPC
+       Dibuat fleksibel karena PostgreSQL bisa mengembalikan
+       object/array/composite tergantung tipe fungsi.
+       ========================================================== */
+
+    function parseLoginResult(raw) {
+
+      if (!raw) {
+        return null;
+      }
+
+      let data = raw;
+
+      /*
+        Jika REST mengembalikan array:
+        [{...}]
+      */
+      if (Array.isArray(data)) {
+
+        if (data.length === 0) {
+          return null;
+        }
+
+        data = data[0];
+      }
+
+      /*
+        Jika hasil berupa object yang memiliki field result/data.
+      */
+      if (
+        data &&
+        typeof data === "object" &&
+        !Array.isArray(data)
+      ) {
+
+        if (data.result !== undefined) {
+          data = data.result;
+        } else if (data.data !== undefined) {
+          data = data.data;
+        }
+      }
+
+      /*
+        Hasil composite PostgreSQL kadang bisa datang sebagai string:
+        (uuid,username,"Nama",role,...)
+
+        Kita tidak menebak semua kolomnya.
+        Untuk login aplikasi, object JSON adalah format yang
+        paling baik. Jika fungsi sudah mengembalikan object,
+        bagian ini akan digunakan.
+      */
+
+      if (typeof data === "string") {
+
+        const text = data.trim();
+
+        if (!text || text === "()") {
+          return null;
+        }
+
+        /*
+          Jika server mengembalikan JSON sebagai string.
+        */
+        try {
+          const json = JSON.parse(text);
+
+          if (Array.isArray(json)) {
+            return json.length ? json[0] : null;
+          }
+
+          if (json && typeof json === "object") {
+            return json;
+          }
+        } catch (e) {
+          /*
+            Composite string bukan JSON.
+            Tetap kembalikan sebagai raw_result agar
+            bisa ditampilkan untuk pemeriksaan.
+          */
+
+          return {
+            raw_result: text
+          };
+        }
+      }
+
+      if (
+        typeof data === "object" &&
+        data !== null
+      ) {
+        return data;
+      }
+
+      return null;
+    }
+
+
+    /* ==========================================================
+       NORMALISASI USER
+       Mendukung beberapa kemungkinan nama kolom.
+       ========================================================== */
+
+    function normalizeUser(user) {
+
+      if (!user) {
+        return null;
+      }
+
+      const id =
+        user.id ??
+        user.user_id ??
+        user.uuid ??
+        user.user_uuid ??
+        "";
+
+      const username =
+        user.username ??
+        user.user_name ??
+        "";
+
+      const fullName =
+        user.full_name ??
+        user.fullname ??
+        user.name ??
+        user.nama ??
+        username ??
+        "";
+
+      const role =
+        user.role ??
+        user.user_role ??
+        "";
+
+      const branchId =
+        user.branch_id ??
+        user.cabang_id ??
+        "";
+
+      const branchName =
+        user.branch_name ??
+        user.branch ??
+        user.cabang ??
+        user.nama_cabang ??
+        "";
+
+      const active =
+        user.active ??
+        user.is_active ??
+        true;
+
+      return {
+        id: safeText(id),
+        username: safeText(username),
+        full_name: safeText(fullName),
+        role: safeText(role),
+        branch_id: safeText(branchId),
+        branch_name: safeText(branchName),
+        active: active
+      };
+    }
+
+
+    /* ==========================================================
+       PANGGIL SUPABASE RPC
+       ========================================================== */
+
+    async function verifyLogin(username, password) {
+
+      const response = await fetch(
+        SUPABASE_URL +
+        "/rest/v1/rpc/pos_verify_login",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization":
+              "Bearer " + SUPABASE_KEY
+          },
+
+          body: JSON.stringify({
+            username: username,
+            password: password
+          })
+        }
+      );
+
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch (e) {
+        throw new Error(
+          "Supabase mengembalikan respons yang tidak valid."
+        );
+      }
+
+
+      if (!response.ok) {
+
+        const serverMessage =
+          result?.message ||
+          result?.error_description ||
+          result?.hint ||
+          result?.details;
+
+        throw new Error(
+          serverMessage ||
+          "Login gagal. Periksa fungsi pos_verify_login dan izin RPC."
+        );
+      }
+
+
+      return result;
+    }
+
+
+    /* ==========================================================
+       SIMPAN LOGIN
+       ========================================================== */
+
+    function saveUser(user, remember) {
+
+      const storage =
+        remember ? localStorage : sessionStorage;
+
+      storage.setItem(
+        "pos_user",
+        JSON.stringify(user)
+      );
+
+      storage.setItem(
+        "pos_logged_in",
+        "true"
+      );
+
+      /*
+        Bersihkan storage lainnya supaya tidak ada dua sesi.
+      */
+      const otherStorage =
+        remember ? sessionStorage : localStorage;
+
+      otherStorage.removeItem("pos_user");
+      otherStorage.removeItem("pos_logged_in");
+    }
+
+
+    /* ==========================================================
+       AMBIL LOGIN TERSIMPAN
+       ========================================================== */
+
+    function getSavedUser() {
+
+      let raw =
+        localStorage.getItem("pos_user");
+
+      if (!raw) {
+        raw =
+          sessionStorage.getItem("pos_user");
+      }
+
+      if (!raw) {
+        return null;
+      }
+
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+
+    /* ==========================================================
+       TAMPILKAN DASHBOARD
+       ========================================================== */
+
+    function showApp(user) {
+
+      loginPage.classList.add("hidden");
+      appPage.classList.remove("hidden");
+
+      const username =
+        safeText(user.username);
+
+      const fullName =
+        safeText(user.full_name);
+
+      const role =
+        safeText(user.role);
+
+      const branch =
+        safeText(
+          user.branch_name !== "-"
+            ? user.branch_name
+            : user.branch_id
+        );
+
+      document.getElementById("topUserName").textContent =
+        fullName !== "-"
+          ? fullName
+          : username;
+
+      document.getElementById("topUserRole").textContent =
+        role;
+
+      document.getElementById("avatar").textContent =
+        (
+          fullName !== "-"
+            ? fullName
+            : username
+        ).charAt(0).toUpperCase();
+
+      document.getElementById("statUsername").textContent =
+        username;
+
+      document.getElementById("statRole").textContent =
+        role;
+
+      document.getElementById("statBranch").textContent =
+        branch;
+
+      document.getElementById("infoUsername").textContent =
+        username;
+
+      document.getElementById("infoFullName").textContent =
+        fullName;
+
+      document.getElementById("infoRole").textContent =
+        role;
+
+      document.getElementById("infoBranch").textContent =
+        branch;
+
+      document.getElementById("infoUserId").textContent =
+        safeText(user.id);
+
+      document.getElementById("infoStatus").textContent =
+        user.active === false
+          ? "Nonaktif"
+          : "Aktif";
+    }
+
+
+    /* ==========================================================
+       LOGOUT
+       ========================================================== */
+
+    function logout() {
+
+      localStorage.removeItem("pos_user");
+      localStorage.removeItem("pos_logged_in");
+
+      sessionStorage.removeItem("pos_user");
+      sessionStorage.removeItem("pos_logged_in");
+
+      appPage.classList.add("hidden");
+      loginPage.classList.remove("hidden");
+
+      passwordInput.value = "";
+      hideLoginMessage();
+
+      usernameInput.focus();
+    }
+
+
+    /* ==========================================================
+       LOGIN SUBMIT
+       ========================================================== */
+
+    loginForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+        hideLoginMessage();
+
+        const username =
+          usernameInput.value.trim();
+
+        const password =
+          passwordInput.value;
+
+        if (!username) {
+          showLoginMessage(
+            "Username wajib diisi."
+          );
+          usernameInput.focus();
+          return;
+        }
+
+        if (!password) {
+          showLoginMessage(
+            "Password wajib diisi."
+          );
+          passwordInput.focus();
+          return;
+        }
+
+
+        setLoading(true);
+
+
+        try {
+
+          const rawResult =
+            await verifyLogin(
+              username,
+              password
+            );
+
+          console.log(
+            "Hasil pos_verify_login:",
+            rawResult
+          );
+
+
+          const parsed =
+            parseLoginResult(rawResult);
+
+
+          if (!parsed) {
+
+            showLoginMessage(
+              "Username atau password salah."
+            );
+
+            return;
+          }
+
+
+          /*
+            Jika database mengembalikan composite string
+            seperti (uuid,username,...), kita jangan pura-pura
+            menganggap login lengkap sebelum struktur kolomnya
+            jelas.
+          */
+          if (parsed.raw_result) {
+
+            showLoginMessage(
+              "Login database berhasil terhubung, tetapi format hasil fungsi masih berupa composite PostgreSQL. " +
+              "Silakan ubah fungsi pos_verify_login agar mengembalikan JSON/object supaya dashboard dapat membaca role dan cabang.",
+              "error"
+            );
+
+            console.log(
+              "Raw composite result:",
+              parsed.raw_result
+            );
+
+            return;
+          }
+
+
+          const user =
+            normalizeUser(parsed);
+
+
+          if (!user) {
+
+            showLoginMessage(
+              "Data user tidak dapat dibaca."
+            );
+
+            return;
+          }
+
+
+          /*
+            Kalau username tidak ada di hasil, jangan lanjut.
+          */
+          if (
+            user.username === "-" ||
+            user.username === ""
+          ) {
+
+            showLoginMessage(
+              "Login ditolak: data username tidak ditemukan dari fungsi database."
+            );
+
+            return;
+          }
+
+
+          /*
+            Cek status user jika fungsi mengembalikannya.
+          */
+          if (user.active === false) {
+
+            showLoginMessage(
+              "Akun ini tidak aktif."
+            );
+
+            return;
+          }
+
+
+          const remember =
+            rememberLogin.checked;
+
+          saveUser(
+            user,
+            remember
+          );
+
+
+          showLoginMessage(
+            "Login berhasil.",
+            "success"
+          );
+
+
+          /*
+            Beri waktu sebentar agar pesan berhasil terlihat.
+          */
+          setTimeout(function() {
+            showApp(user);
+          }, 250);
+
+
+        } catch (error) {
+
+          console.error(
+            "Login error:",
+            error
+          );
+
+          showLoginMessage(
+            error.message ||
+            "Terjadi kesalahan saat login."
+          );
+
+        } finally {
+
+          setLoading(false);
+
+        }
+
+      }
+    );
+
+
+    /* ==========================================================
+       LIHAT / SEMBUNYIKAN PASSWORD
+       ========================================================== */
+
+    showPasswordButton.addEventListener(
+      "click",
+      function() {
+
+        if (passwordInput.type === "password") {
+
+          passwordInput.type = "text";
+          showPasswordButton.textContent = "Sembunyikan";
+
+        } else {
+
+          passwordInput.type = "password";
+          showPasswordButton.textContent = "Lihat";
+
+        }
+      }
+    );
+
+
+    /* ==========================================================
+       LOGOUT
+       ========================================================== */
+
+    logoutButton.addEventListener(
+      "click",
+      function() {
+        logout();
+      }
+    );
+
+
+    /* ==========================================================
+       MOBILE MENU
+       ========================================================== */
+
+    mobileMenu.addEventListener(
+      "click",
+      function() {
+        sidebar.classList.toggle("open");
+      }
+    );
+
+
+    /* ==========================================================
+       MENU DASHBOARD
+       ========================================================== */
+
+    document
+      .querySelectorAll(".nav-button")
+      .forEach(function(button) {
+
+        button.addEventListener(
+          "click",
+          function() {
+
+            document
+              .querySelectorAll(".nav-button")
+              .forEach(function(item) {
+                item.classList.remove("active");
+              });
+
+            button.classList.add("active");
+
+            const page =
+              button.dataset.page;
+
+            const heading =
+              document.getElementById("pageHeading");
+
+            const subheading =
+              document.getElementById("pageSubheading");
+
+            const panelTitle =
+              document.getElementById("panelTitle");
+
+            const panelDescription =
+              document.getElementById("panelDescription");
+
+            const pagePanel =
+              document.getElementById("pagePanel");
+
+
+            if (page === "dashboard") {
+
+              heading.textContent =
+                "Dashboard";
+
+              subheading.textContent =
+                "Selamat datang di sistem POS.";
+
+              panelTitle.textContent =
+                "Informasi Login";
+
+              panelDescription.textContent =
+                "Data akun yang sedang digunakan.";
+
+              pagePanel.querySelector("h3").textContent =
+                "Siap digunakan";
+
+              pagePanel.querySelector("p").textContent =
+                "Login username dan password sudah terhubung ke Supabase. Menu POS dapat dilanjutkan pada tahap berikutnya.";
+
+            } else {
+
+              const names = {
+                transaksi: "Transaksi",
+                produk: "Produk",
+                laporan: "Laporan",
+                pengaturan: "Pengaturan"
+              };
+
+              heading.textContent =
+                names[page] || "Menu";
+
+              subheading.textContent =
+                "Modul " +
+                (names[page] || "menu") +
+                " POS.";
+
+              pagePanel.querySelector("h3").textContent =
+                names[page] || "Menu";
+
+              pagePanel.querySelector("p").textContent =
+                "Modul ini sudah disiapkan pada index.html dan dapat dihubungkan ke tabel serta fungsi POS berikutnya.";
+            }
+
+
+            if (
+              window.innerWidth <= 680
+            ) {
+              sidebar.classList.remove("open");
+            }
+
+          }
+        );
+
+      });
+
+
+    /* ==========================================================
+       CEK SESI LOKAL SAAT HALAMAN DIBUKA
+       ========================================================== */
+
+    (function restoreLogin() {
+
+      const savedUser =
+        getSavedUser();
+
+      if (
+        savedUser &&
+        savedUser.username
+      ) {
+
+        showApp(savedUser);
+
+      } else {
+
+        loginPage.classList.remove("hidden");
+        appPage.classList.add("hidden");
+
+        usernameInput.focus();
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+</html>
